@@ -12,6 +12,11 @@ const showGalleryError = (container, error) => {
   container.replaceChildren(message);
 };
 
+const setMetaContent = (selector, content) => {
+  const element = document.querySelector(selector);
+  if (element) element.setAttribute("content", content);
+};
+
 const createAlbumCard = (album) => {
   const link = document.createElement("a");
   link.className = "wedding-album-card";
@@ -75,12 +80,29 @@ const initializeWeddingGallery = async () => {
     message.className = "gallery-error";
     message.textContent = "Tento svadobný album sa nenašiel.";
     gallery.replaceChildren(message);
+    document.title = "Svadobný album sa nenašiel | KABKA";
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex,follow";
+    document.head.append(robots);
     return;
   }
 
   document.getElementById("album-title").textContent = album.title;
   document.getElementById("album-count").textContent = photoCountLabel(album.photos.length);
-  document.title = `${album.title} – svadobný album | KABKA`;
+  document.title = `${album.title} – svadobný fotograf Trenčín | KABKA`;
+  const description = `Svadobný album ${album.title}: výber ${album.photos.length} fotografií zo svadobného dňa. Svadobné fotenie v Trenčíne a okolí – KABKA.`;
+  const albumUrl = new URL(window.location.pathname, window.location.origin);
+  albumUrl.searchParams.set("album", album.id);
+  const coverUrl = new URL(album.cover, window.location.origin);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = albumUrl.href;
+  setMetaContent('meta[name="description"]', description);
+  setMetaContent('meta[property="og:title"]', document.title);
+  setMetaContent('meta[property="og:description"]', description);
+  setMetaContent('meta[property="og:url"]', albumUrl.href);
+  setMetaContent('meta[property="og:image"]', coverUrl.href);
+  setMetaContent('meta[name="twitter:image"]', coverUrl.href);
   gallery.replaceChildren(...album.photos.map((path, index) => createAlbumPhoto(album, path, index)));
 };
 

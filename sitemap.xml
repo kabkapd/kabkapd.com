@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kabkapd.com/</loc></url>
-  <url><loc>https://kabkapd.com/niecomne.html</loc></url>
-  <url><loc>https://kabkapd.com/grafika.html</loc></url>
-  <url><loc>https://kabkapd.com/fotografie.html</loc></url>
-  <url><loc>https://kabkapd.com/portrety.html</loc></url>
-  <url><loc>https://kabkapd.com/tehulky.html</loc></url>
-  <url><loc>https://kabkapd.com/foto-projekt.html</loc></url>
-  <url><loc>https://kabkapd.com/svadobne.html</loc></url>
-  <url><loc>https://kabkapd.com/kontakt.html</loc></url>
+  <url><loc>https://kabkapd.com/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/niecomne.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/grafika.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/fotografie.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/portrety.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/tehulky.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/foto-projekt.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobne.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=martina-samuel</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=miriam-david</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=eva-jakub</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=marta-ivan</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=iveta-jozef</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=eva-adrian</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=adriana-robert</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=ivana-martin</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=barbora-juraj</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=malvina-igor</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=radka-oliver</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=katka-luky</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/svadobny-album.html?album=lucia-jakub</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kabkapd.com/kontakt.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
