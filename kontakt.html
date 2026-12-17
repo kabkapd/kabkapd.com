@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt | KABKA – Katarína Babálová</title>
-  <meta name="description" content="Napíšte mi na kabkapd@gmail.com – fotografia a grafický dizajn, Bratislava a Trenčín.">
+  <meta name="description" content="Kontaktujte KABKA e-mailom alebo cez formulár. Grafika na diaľku pre firmy; fotenie v Trenčíne a okolí do 20 km, Bratislava po dohode.">
   <meta property="og:title" content="Kontakt | KABKA">
-  <meta property="og:description" content="Fotenie alebo grafika? Napíšte mi – Bratislava a Trenčín.">
+  <meta property="og:description" content="Grafika pre firmy na diaľku, fotenie v Trenčíne a okolí. Napíšte mi cez formulár alebo e-mail.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kabkapd.com/kontakt.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,15 +21,18 @@
   <div class="page">
     <header class="wrap">
       <div class="site-header">
-        <a class="brand" href="/" aria-label="KABKA – úvod">
+        <a class="brand" href="/" aria-label="KABKA Photography &amp; Design – úvod">
           <img src="/assets/img/kabka-logo.png" alt="">
-          <span class="word">kabka</span>
+          <span class="brand-copy">
+            <span class="word">KABKA</span>
+            <span class="tagline">PHOTOGRAPHY &amp; DESIGN</span>
+          </span>
         </a>
         <nav class="site-nav">
           <a class="nav-link" href="/niecomne.html">O mne</a>
           <a class="nav-link" href="/grafika.html">Grafika</a>
-          <a class="nav-link" href="/fotografie.html">Fotografie</a>
-          <a class="nav-link" href="/uspechy.html">Úspechy</a>
+          <a class="nav-link" href="/fotografie.html">Fotenie</a>
+          <a class="nav-link" href="/svadobne.html"><span class="nav-full">Svadobné fotenie</span><span class="nav-compact">Svadby</span></a>
           <a class="nav-link" href="/kontakt.html" aria-current="page">Kontakt</a>
         </nav>
       </div>
@@ -41,7 +44,7 @@
           <p class="eyebrow">05 — Kontakt</p>
           <h1 class="display">Poďme niečo <span class="marker">vytvoriť</span></h1>
           <p class="lead muted" style="margin-top:1.5rem;max-width:28rem">
-            Fotenie, logo alebo leták? Napíšte mi pár viet o tom, čo potrebujete, a čoskoro sa ozvem.
+            Svadobné či portrétne fotenie, grafika pre firmu alebo nový projekt? Napíšte mi cez formulár alebo e-mail a všetko vybavíme písomne. Možná je jednorazová práca aj dlhodobá spolupráca s balíkom hodín.
           </p>
 
           <div class="contact-list">
@@ -62,14 +65,47 @@
             </a>
             <a class="contact-row" href="https://mywed.com/cs/photographer/kabkapd/" target="_blank" rel="noreferrer">
               <span class="label eyebrow">MyWed</span>
-              <span class="value">KABKA</span>
+              <span class="value">KabkaPD</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </a>
           </div>
 
+          <form class="contact-form" data-contact-form action="mailto:kabkapd@gmail.com" method="post" enctype="text/plain">
+            <h2 class="display">Napíšte mi</h2>
+            <p class="form-note">Vyplnením sa pripraví e-mail vo vašej poštovej aplikácii. Pred odoslaním si ho môžete skontrolovať a potvrdiť.</p>
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name">Meno</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="contact-email">E-mail</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-service">Čo potrebujete?</label>
+              <select id="contact-service" name="service" required>
+                <option value="" selected disabled>Vyberte tému</option>
+                <option>Svadobné fotenie</option>
+                <option>Portrétné alebo rodinné fotenie</option>
+                <option>Grafický dizajn a tlačoviny</option>
+                <option>Nový projekt</option>
+                <option>Dlhodobá spolupráca · balík hodín</option>
+                <option>Iné</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact-message">Správa</label>
+              <textarea id="contact-message" name="message" rows="5" required></textarea>
+            </div>
+            <button class="btn btn-dark" type="submit">Pripraviť e-mail</button>
+            <p class="form-note">Formulár neodosiela údaje na webový server. Ak sa e-mailová aplikácia neotvorí, napíšte priamo na <a class="text-link" href="mailto:kabkapd@gmail.com">kabkapd@gmail.com</a>.</p>
+          </form>
+
           <div class="sign">
             <p class="name" style="margin:0">Mgr.art. Katarína Babálová</p>
-            <p style="margin:0">Bratislava / Trenčín, Slovenská republika</p>
+            <p style="margin:0">Trenčín a okolie · Bratislava po dohode</p>
           </div>
         </div>
 
@@ -87,11 +123,12 @@
         <div class="links">
           <a href="https://www.instagram.com/kabkapd" target="_blank" rel="noreferrer">Instagram</a>
           <a href="https://www.facebook.com/kabkapd" target="_blank" rel="noreferrer">Facebook</a>
-          <a href="https://mywed.com/cs/photographer/kabkapd/" target="_blank" rel="noreferrer">MyWed</a>
+          <a href="https://mywed.com/cs/photographer/kabkapd/" target="_blank" rel="noreferrer">KabkaPD · MyWed</a>
           <a href="mailto:kabkapd@gmail.com">kabkapd@gmail.com</a>
         </div>
       </div>
     </footer>
   </div>
+  <script src="/assets/js/contact-form.js" defer></script>
 </body>
 </html>

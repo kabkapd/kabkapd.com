@@ -1,13 +1,13 @@
 /* KABKA – static site styles (GitHub Pages) */
 
 :root {
-  --paper: oklch(0.975 0.008 85);
+  --paper: #fff;
   --ink: oklch(0.19 0.012 60);
-  --muted: oklch(0.94 0.012 85);
+  --muted: #fff;
   --muted-ink: oklch(0.47 0.015 60);
   --accent: oklch(0.8 0.15 82);
-  --line: oklch(0.88 0.012 80);
-  --shadow-photo: 0 30px 60px -30px color-mix(in oklab, var(--ink) 35%, transparent);
+  --line: #f0dfad;
+  --shadow-photo: none;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -126,14 +126,48 @@ main {
 
 .brand img {
   flex-shrink: 0;
-  height: 2.25rem;
-  width: 2.25rem;
+  height: 4rem;
+  width: 4rem;
   object-fit: contain;
 }
 
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .brand .word {
-  font-family: "Instrument Serif", ui-serif, Georgia, serif;
-  font-size: 1.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand .tagline {
+  color: var(--muted-ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .brand img {
+    height: 3.5rem;
+    width: 3.5rem;
+  }
+  .brand .word {
+    font-size: 0.96rem;
+  }
+  .brand .tagline {
+    font-size: 0.53rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 .site-nav {
@@ -158,6 +192,10 @@ main {
   transition: color 0.3s var(--ease-soft);
 }
 
+.nav-compact {
+  display: none;
+}
+
 @media (max-width: 639px) {
   .site-nav {
     order: 3;
@@ -167,8 +205,14 @@ main {
     white-space: nowrap;
   }
   .nav-link {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
     letter-spacing: 0.08em;
+  }
+  .nav-full {
+    display: none;
+  }
+  .nav-compact {
+    display: inline;
   }
 }
 
@@ -208,20 +252,25 @@ main {
 /* ---------- photo frames ---------- */
 
 .photo-frame {
+  display: block;
   overflow: hidden;
-  background: var(--muted);
+  background: var(--paper);
   box-shadow: var(--shadow-photo);
 }
 
 .photo-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 1.2s var(--ease-soft);
+  object-fit: contain;
 }
 
-.photo-frame:hover img {
-  transform: scale(1.03);
+.photo-frame:focus-visible,
+.card:focus-visible,
+.wedding-album-card:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .r-3-2 { aspect-ratio: 3 / 2; }
@@ -229,7 +278,20 @@ main {
 .r-7-6 { aspect-ratio: 7 / 6; }
 .r-5-7 { aspect-ratio: 5 / 7; }
 .r-4-3 { aspect-ratio: 4 / 3; }
+.r-3-4 { aspect-ratio: 3 / 4; }
+.r-9-16 { aspect-ratio: 9 / 16; }
 .r-square { aspect-ratio: 1 / 1; }
+
+.work-grid .photo-frame,
+.project-grid .photo-frame,
+.project-promo .photo-frame {
+  aspect-ratio: auto;
+}
+
+.project-grid .photo-frame img,
+.project-promo .photo-frame img {
+  height: auto;
+}
 
 /* ---------- buttons ---------- */
 
@@ -393,11 +455,8 @@ main {
 
 .cards {
   display: grid;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  margin-top: 7rem;
+  gap: 1.25rem;
+  margin-top: 2rem;
 }
 
 @media (min-width: 640px) {
@@ -408,8 +467,17 @@ main {
 
 @media (min-width: 1024px) {
   .cards {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.category-section {
+  margin-top: 7rem;
+}
+
+.category-heading {
+  margin: 1rem 0 0;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
 }
 
 .card {
@@ -423,7 +491,7 @@ main {
 }
 
 .card:hover {
-  background: var(--muted);
+  background: var(--paper);
 }
 
 .card .card-title {
@@ -446,6 +514,37 @@ main {
 .card:hover svg {
   transform: translate(0, -0.25rem);
   color: var(--ink);
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+
+.portfolio-card .photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  box-shadow: none;
+}
+
+.portfolio-card .card-body {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.portfolio-card .card-title {
+  margin: 0;
+}
+
+.portfolio-card svg {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
 }
 
 /* ---------- page header ---------- */
@@ -474,26 +573,25 @@ main {
 /* ---------- work grid ---------- */
 
 .work-grid {
-  columns: 1;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 639px) {
   .work-grid {
-    columns: 2;
-  }
-}
-
-@media (min-width: 1024px) {
-  .work-grid {
-    columns: 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .work-grid figure {
-  break-inside: avoid;
-  margin: 0 0 1.5rem;
+  min-width: 0;
+  margin: 0;
   animation: fade-up 0.9s var(--ease-soft) both;
+}
+
+.work-grid .photo-frame {
+  aspect-ratio: 4 / 3;
 }
 
 .work-grid figcaption {
@@ -611,103 +709,6 @@ main {
   color: var(--ink);
 }
 
-/* ---------- úspechy ---------- */
-
-.ach-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.ach {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 2.5rem;
-  border-bottom: 1px solid var(--line);
-  animation: fade-up 0.9s var(--ease-soft) both;
-}
-
-@media (min-width: 640px) {
-  .ach {
-    grid-template-columns: 12rem 1fr;
-  }
-}
-
-@media (min-width: 768px) {
-  .ach {
-    grid-template-columns: 6rem 14rem 1fr;
-    gap: 2.5rem;
-  }
-}
-
-.ach-year {
-  display: none;
-  margin: 0;
-  font-size: 2.25rem;
-}
-
-@media (min-width: 768px) {
-  .ach-year {
-    display: block;
-  }
-  .ach-year-inline {
-    display: none;
-  }
-}
-
-.ach-img {
-  width: 100%;
-  max-width: 20rem;
-  align-self: start;
-}
-
-@media (min-width: 640px) {
-  .ach-img {
-    max-width: none;
-  }
-}
-
-.ach-img img {
-  height: auto;
-}
-
-.ach .eyebrow {
-  margin: 0;
-}
-
-.ach h2 {
-  margin: 0.75rem 0 0;
-  font-size: clamp(1.875rem, 4vw, 2.25rem);
-}
-
-.ach p.muted {
-  margin: 1rem 0 0;
-  max-width: 36rem;
-  line-height: 1.65;
-}
-
-.ach-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.25rem;
-}
-
-.ach-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.ach-links svg {
-  width: 1rem;
-  height: 1rem;
-  color: var(--muted-ink);
-}
-
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -819,29 +820,35 @@ main {
   color: var(--ink) !important;
 }
 
-.about-video {
+.about-contact {
   align-self: start;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 
-.about-video .frame {
-  aspect-ratio: 16 / 9;
+.about-contact h2 {
+  margin: 0.75rem 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
 }
 
-.about-video iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
+.about-contact > p {
+  margin: 0;
 }
 
-.about-video .caption {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
+.about-contact-links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.about-contact-links a {
   color: var(--muted-ink);
 }
 
-.about-video .btn {
-  margin-top: 2.5rem;
+.about-contact-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 /* ---------- foto projekty ---------- */
@@ -946,4 +953,237 @@ main {
 
 .project-promo:hover .more {
   text-decoration: underline;
+}
+
+/* ---------- wedding albums ---------- */
+
+.wedding-albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 639px) {
+  .wedding-albums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wedding-album-card {
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color 0.2s var(--ease-soft);
+}
+
+.wedding-album-card:hover {
+  border-color: var(--accent);
+}
+
+.wedding-album-card .album-cover {
+  aspect-ratio: 1 / 1;
+  background: var(--paper);
+}
+
+.wedding-album-card .album-info {
+  padding: 1rem;
+}
+
+.wedding-album-card .album-title {
+  margin: 0;
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.wedding-album-card .album-count {
+  margin: 0.5rem 0 0;
+  color: var(--muted-ink);
+  font-size: 0.8rem;
+}
+
+.album-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 639px) {
+  .album-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.album-gallery .photo-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.album-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery-error {
+  color: var(--ink);
+}
+
+.album-back {
+  display: inline-block;
+  margin-top: 2rem;
+}
+
+/* ---------- pricing and contact form ---------- */
+
+.pricing-section {
+  border-top: 1px solid var(--line);
+  margin-top: 4rem;
+  padding-top: 2rem;
+}
+
+.pricing-section h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.pricing-section > .lead {
+  max-width: 44rem;
+  margin: 1rem 0 1.75rem;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.price-subsection {
+  margin-top: 2.5rem;
+}
+
+.price-subsection > .eyebrow {
+  margin: 0 0 0.75rem;
+}
+
+.price-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  background: var(--paper);
+}
+
+.price-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.price-card .price {
+  margin: 0.75rem 0;
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.price-card p,
+.price-card ul {
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.price-card ul {
+  padding-left: 1.2rem;
+}
+
+.pricing-note {
+  margin: 1.25rem 0 0;
+  color: var(--muted-ink);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.contact-form {
+  margin-top: 2.5rem;
+}
+
+.contact-form h2 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+}
+
+.contact-form .form-row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .contact-form .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contact-form .field {
+  margin-top: 1rem;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.2rem;
+  padding: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-form input,
+.contact-form select {
+  min-height: 2.9rem;
+}
+
+.contact-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.contact-form .form-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted-ink);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.contact-form button {
+  margin-top: 1.25rem;
+  cursor: pointer;
 }
